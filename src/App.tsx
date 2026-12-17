@@ -13,6 +13,7 @@ import {
 } from './services/backgroundMusicService';
 import { ACTIVITIES, getActivityById } from './data/activitiesData';
 import { TopNav } from './components/TopNav';
+import { VoiceWarning } from './components/VoiceWarning';
 import { WelcomePage } from './pages/WelcomePage';
 import { HomePage } from './pages/HomePage';
 import { WeeksMapPage } from './pages/WeeksMapPage';
@@ -229,6 +230,7 @@ export default function App() {
           onResetAll={handleResetAll}
         />
       )}
+      <VoiceWarning />
     </div>
   );
 }
