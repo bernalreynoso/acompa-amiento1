@@ -257,17 +257,11 @@ export function buildParentGuideScript(params: {
   ].join(PAUSE_LONG);
 }
 
-export function buildProgressScript(params: {
-  childName: string;
-  stars: number;
-  completedWeeks: number;
-}): string {
-  const { childName, stars, completedWeeks } = params;
-  const starWord = stars === 1 ? 'estrella' : 'estrellas';
+export function buildProgressScript(): string {
   return [
-    `¡Hola, ${childName}! Soy Kuko.`,
+    '¡Hola, Peque! Soy Kuko.',
     '¡Mira qué bonito camino has recorrido!',
-    `Ya tienes ${stars} ${starWord}... y ${completedWeeks} de doce semanas completas.`,
+    'Cada estrella de tu tablero cuenta una aventura.',
     'Cada intento cuenta muchísimo. ¡Sigue aprendiendo y jugando a tu ritmo!',
   ].join(PAUSE);
 }

@@ -148,7 +148,7 @@ export function ColoringAlbumPage({
               onClick={() =>
                 audio.play({
                   text: buildColoringScript({
-                    childName,
+                    childName: 'Peque',
                     charName: selected.name,
                     coloringPage: selected.coloringPage ?? 11,
                     isKuko,

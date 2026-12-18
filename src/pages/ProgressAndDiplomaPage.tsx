@@ -59,11 +59,7 @@ export function ProgressAndDiplomaPage({
               type="button"
               onClick={() =>
                 audio.play({
-                  text: buildProgressScript({
-                    childName: state.childName,
-                    stars: summary.stars,
-                    completedWeeks: summary.completedWeeks,
-                  }),
+                  text: buildProgressScript(),
                   fallbackText: `${state.childName}, ¡mira todo lo que has descubierto! Llevas ${summary.stars} ${summary.stars === 1 ? 'estrella' : 'estrellas'} y ${summary.completedWeeks} de doce semanas completas. ¡Sigue aprendiendo jugando!`,
                   introAudioUrl: KUKO_VOICE_HOLA_URL,
                   voice: 'kuko',
@@ -276,7 +272,7 @@ export function ProgressAndDiplomaPage({
               type="button"
               onClick={() =>
                 audio.play({
-                  text: buildDiplomaScript(state.childName),
+                  text: buildDiplomaScript('Peque'),
                   fallbackText: `¡Felicidades, ${state.childName}! Celebramos que exploraste, creaste y aprendiste en familia durante doce semanas de aventuras conmigo.`,
                   introAudioUrl: KUKO_VOICE_HOLA_URL,
                   voice: 'kuko',

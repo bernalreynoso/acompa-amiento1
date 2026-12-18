@@ -1,31 +1,14 @@
 /**
- * Audio de El Cuaderno de Actividades de Kuko.
- *
- * Kukukobi dice únicamente el saludo de Kuko; Natalia Lizeth explica todo lo demás.
- * Se usan las voces de ElevenLabs (/api/tts) o los MP3 locales. No hay voz de respaldo
- * del navegador: si ElevenLabs falla, se muestra el motivo en pantalla.
+ * Audio del sitio: reproduce MP3 ya grabados. Ningún visitante llama a ElevenLabs.
+ * Los audios se graban una sola vez con scripts/grabar-audios.ts.
  */
 
-
-export type VoiceRole = 'narrator' | 'kuko';
+import { clipFile, toClips, Clip, VoiceRole } from './audioClips';
+export type { VoiceRole };
 
 type AudioState = { isSpeaking: boolean; activeKey: string | null; warning: string | null };
 type AudioListener = (state: AudioState) => void;
 
-/** Separa el saludo (voz de Kuko) de la explicación (voz de Natalia). */
-export function splitKukoScript(text: string): { greeting: string; rest: string } {
-  const pause = /\s*\[pausa(?:-corta|-larga)?\]\s*/;
-  const soyKuko = text.match(/^[\s\S]*?Soy Kuko[.!]/i);
-  let end = soyKuko ? soyKuko[0].length : 0;
-  if (!end && /^¡(Hola|Yuju|Bravo|Llegó|Muchísimas)/.test(text)) {
-    const first = text.match(pause);
-    end = first?.index ?? text.length;
-  }
-  return {
-    greeting: text.slice(0, end).trim(),
-    rest: text.slice(end).replace(new RegExp('^' + pause.source), '').trim(),
-  };
-}
 
 export const KUKO_VOICE_GREETING_URL = '/media/audio/voces/kuko-saludo-completo.mp3';
 export const KUKO_VOICE_HOLA_URL = '/media/audio/voces/kuko-hola.mp3';
@@ -39,7 +22,6 @@ class KukoAudioService {
   private activeKey: string | null = null;
   private listeners = new Set<AudioListener>();
   private missingMp3Cache = new Set<string>();
-  private ttsBlobCache = new Map<string, string>();
   private serverTtsUnavailableUntil = 0;
   private playbackToken = 0;
 
@@ -139,52 +121,17 @@ class KukoAudioService {
     }
   }
 
-  private async playElevenLabs(
-    text: string,
-    voice: VoiceRole,
-    key: string,
-    token: number,
-    onEndedNext?: () => void
-  ): Promise<void> {
-    const cacheKey = `${voice}::${text}`;
-    let url = this.ttsBlobCache.get(cacheKey);
-
-    if (!url) {
-      this.isSpeaking = true;
-      this.activeKey = key;
-      this.emit();
-      try {
-        const res = await fetch('/api/tts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text, voice }),
-        });
-        const contentType = res.headers.get('content-type') || '';
-        if (token !== this.playbackToken) return;
-        if (!res.ok || !contentType.includes('audio')) {
-          const body = contentType.includes('json') ? await res.json() : null;
-          const reasons: Record<string, string> = {
-            ELEVENLABS_NOT_CONFIGURED: 'Falta la clave ELEVENLABS_API_KEY en Secrets.',
-            VOICE_NOT_FOUND: 'No encontré la voz en tu cuenta de ElevenLabs.',
-            UPSTREAM_TTS_ERROR: 'ElevenLabs rechazó la petición (revisa la clave y los créditos).',
-            TOO_MANY_REQUESTS: 'Demasiadas peticiones; espera un minuto.',
-          };
-          this.fail(reasons[body?.error] ?? `El servidor de voces no responde (código ${res.status}).`);
-          return;
-        }
-        const blob = await res.blob();
-        if (token !== this.playbackToken) return;
-        url = URL.createObjectURL(blob);
-        this.ttsBlobCache.set(cacheKey, url);
-      } catch {
-        if (token === this.playbackToken) this.fail('No hay conexión con el servidor de voces.');
-        return;
-      }
-    }
-
-    const played = await this.playAudioSrc(url, key, token, onEndedNext);
+  private async playClips(clips: Clip[], key: string, token: number): Promise<void> {
+    const [clip, ...rest] = clips;
+    if (!clip) return this.finish();
+    const played = await this.playAudioSrc(
+      `/media/audio/tts/${clipFile(clip)}`,
+      key,
+      token,
+      rest.length ? () => void this.playClips(rest, key, token) : undefined
+    );
     if (!played && token === this.playbackToken) {
-      this.fail('El navegador bloqueó el audio; toca el botón otra vez.');
+      this.fail('No pude reproducir este audio; puede que aún no esté grabado.');
     }
   }
 
@@ -214,15 +161,7 @@ class KukoAudioService {
     if (audioUrl && (await this.tryPlayMp3(audioUrl, key, token))) return;
     if (token !== this.playbackToken) return;
 
-    const { greeting, rest } =
-      voice === 'kuko' ? splitKukoScript(text.trim()) : { greeting: '', rest: text.trim() };
-    const explain = () => void this.playElevenLabs(rest, 'narrator', key, token);
-
-    if (greeting) {
-      await this.playElevenLabs(greeting, 'kuko', key, token, rest ? explain : undefined);
-    } else if (rest) {
-      explain();
-    }
+    await this.playClips(toClips(text, voice), key, token);
   }
 }
 

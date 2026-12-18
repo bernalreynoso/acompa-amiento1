@@ -89,7 +89,7 @@ export function WeekDetailPage({
               onClick={() =>
                 audio.play({
                   text: buildWeekIntroScript({
-                    childName: state.childName,
+                    childName: 'Peque',
                     weekNumber: weekInfo.week,
                     weekTitle: weekInfo.title,
                     charName: character.name,

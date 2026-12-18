@@ -117,8 +117,8 @@ export function ActivityPage({
     }
     audio.play({
       text: buildClosingCelebrationScript({
-        childName: state.childName,
-        closingMessage,
+        childName: 'Peque',
+        closingMessage: personalizeText(activity.closingMessage, 'Peque'),
         isKuko,
       }),
       fallbackText: closingMessage,
@@ -245,10 +245,10 @@ export function ActivityPage({
                   onClick={() =>
                     audio.play({
                       text: buildActivityMissionScript({
-                        childName: state.childName,
+                        childName: 'Peque',
                         charName: character.name,
                         isKuko,
-                        welcomeMessage,
+                        welcomeMessage: personalizeText(activity.welcomeMessage, 'Peque'),
                         instructions: activity.childInstructions,
                       }),
                       fallbackText: `${spokenWelcomeBody} Paso uno: ${activity.childInstructions[0]} Paso dos: ${activity.childInstructions[1] ?? ''}`,
@@ -505,8 +505,8 @@ export function ActivityPage({
                 onClick={() =>
                   audio.play({
                     text: buildYourTurnScript({
-                      childName: state.childName,
-                      nowYourTurnPrompt,
+                      childName: 'Peque',
+                      nowYourTurnPrompt: personalizeText(activity.nowYourTurnPrompt, 'Peque'),
                       bookPage: activity.bookPage,
                       isKuko,
                     }),

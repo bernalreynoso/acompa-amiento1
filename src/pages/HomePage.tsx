@@ -76,7 +76,7 @@ export function HomePage({ state, onNavigate }: HomePageProps) {
                 onClick={() =>
                   audio.play({
                     text: buildHomeScript({
-                      childName: state.childName,
+                      childName: 'Peque',
                       weekCharName: weekChar.name,
                       isKuko,
                       activityTitle: nextAct.title,
