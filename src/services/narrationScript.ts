@@ -8,6 +8,9 @@
 
 import { MaterialItem } from '../types/kuko';
 
+export const welcomeVoiceText =
+  'Hola, soy Kuko, y el día de hoy quiero jugar contigo con mi cuaderno de actividades.';
+
 export const PAUSE_SHORT = ' [pausa-corta] ';
 export const PAUSE = ' [pausa] ';
 export const PAUSE_LONG = ' [pausa-larga] ';
@@ -30,17 +33,15 @@ function addSentenceBreaths(text: string): string {
 }
 
 export function buildHomeScript(params: {
-  childName: string;
   weekCharName: string;
   isKuko: boolean;
   activityTitle: string;
   bookPage: number;
 }): string {
-  const { childName, weekCharName, isKuko, activityTitle, bookPage } = params;
+  const { weekCharName, isKuko, activityTitle, bookPage } = params;
   if (isKuko) {
     return [
-      `¡Hola, ${childName}!`,
-      '¡Qué alegría verte por aquí! Soy Kuko.',
+      '¡Hola! Soy Kuko.',
       `Hoy tenemos una aventura muy divertida: ${activityTitle}.`,
       `La vas a encontrar en la página ${bookPage} de tu cuaderno.`,
       '¿Listo para jugar conmigo?',
@@ -48,7 +49,7 @@ export function buildHomeScript(params: {
   }
 
   return [
-    `¡Hola, ${childName}!`,
+    `¡Hola!`,
     `Mira quién te está esperando hoy... ¡Es ${weekCharName}!`,
     `Te invita a jugar con la aventura: ${activityTitle}, en la página ${bookPage} de tu cuaderno.`,
     'Toca el botón naranja cuando estés listo para empezar.',
@@ -56,17 +57,16 @@ export function buildHomeScript(params: {
 }
 
 export function buildWeekIntroScript(params: {
-  childName: string;
   weekNumber: number;
   weekTitle: string;
   charName: string;
   isKuko: boolean;
   weeklyIntro: string;
 }): string {
-  const { childName, weekNumber, weekTitle, charName, isKuko, weeklyIntro } = params;
+  const { weekNumber, weekTitle, charName, isKuko, weeklyIntro } = params;
   if (isKuko) {
     return [
-      `¡Hola, ${childName}! Soy Kuko.`,
+      `¡Hola! Soy Kuko.`,
       `¡Bienvenidos a la semana ${weekNumber}... ${weekTitle}!`,
       addSentenceBreaths(weeklyIntro),
       'Elige cualquier día abajo y vamos a divertirnos juntos.',
@@ -74,7 +74,7 @@ export function buildWeekIntroScript(params: {
   }
 
   return [
-    `¡Hola, ${childName}!`,
+    `¡Hola!`,
     `Llegamos a la semana ${weekNumber}... ${weekTitle}.`,
     `Esta semana te acompaña tu amigo ${charName}.`,
     addSentenceBreaths(weeklyIntro),
@@ -83,21 +83,24 @@ export function buildWeekIntroScript(params: {
 }
 
 export function buildActivityMissionScript(params: {
-  childName: string;
   charName: string;
   isKuko: boolean;
   welcomeMessage: string;
   instructions: string[];
 }): string {
-  const { childName, charName, isKuko, welcomeMessage, instructions } = params;
+  const { charName, isKuko, welcomeMessage, instructions } = params;
   const step1 = instructions[0] ?? '';
   const step2 = instructions[1] ?? '';
 
-  const intro = isKuko
-    ? addSentenceBreaths(welcomeMessage)
-    : `¡Hola, ${childName}!${PAUSE_SHORT}Hoy vamos a jugar junto con ${charName}.${PAUSE}${addSentenceBreaths(
-        welcomeMessage.replace(/^¡Hola,\s*[^!]+!\s*Soy\s+[^.]+\.\s*/i, '')
-      )}`;
+  // Conserva la plantilla en pantalla. En voz, usa un solo saludo, incluso con sonidos de animales.
+  const message = welcomeMessage
+    .replace(/,? (?:profe )?\{name\}/g, '')
+    .replace(/^¡([^!]+), hola!/i, '¡$1!')
+    .replace(/^(?:¡Hola!\s*)+/i, '');
+  const companion = !isKuko && !message.includes(charName)
+    ? 'Hoy vamos a jugar junto con ' + charName + '.' + PAUSE
+    : '';
+  const intro = '¡Hola!' + PAUSE_SHORT + companion + addSentenceBreaths(message);
 
   const parts = [intro, 'Escucha con calma lo que vamos a hacer hoy.'];
   if (step1) {
@@ -156,47 +159,45 @@ export function buildDemoStepScript(params: {
 }
 
 export function buildYourTurnScript(params: {
-  childName: string;
   nowYourTurnPrompt: string;
   bookPage: number;
   isKuko: boolean;
 }): string {
-  const { childName, nowYourTurnPrompt, bookPage, isKuko } = params;
-  const lead = isKuko
-    ? `¡Llegó tu momento, ${childName}!`
-    : `¡Ahora sí, ${childName}, es tu turno!`;
+  const { nowYourTurnPrompt, bookPage, isKuko } = params;
+  const prompt = nowYourTurnPrompt.replace(/, \{name\}/g, '');
+  const parts = isKuko
+    ? ['¡Llegó tu momento!', prompt.replace(/^¡Ahora (?:te toca|es tu turno)!\s*/, '')]
+    : [prompt];
 
   return [
-    lead,
-    addSentenceBreaths(nowYourTurnPrompt),
-    `Trabaja con mucha calma en la página ${bookPage} de tu cuaderno.`,
+    ...parts.map(addSentenceBreaths),
+    prompt.includes('página ' + bookPage)
+      ? 'Trabaja con mucha calma.'
+      : `Trabaja con mucha calma en la página ${bookPage} de tu cuaderno.`,
     'Puedes dejar la pantalla a un ladito... ¡y disfrutar muchísimo!',
   ].join(PAUSE);
 }
 
 export function buildClosingCelebrationScript(params: {
-  childName: string;
   closingMessage: string;
   isKuko: boolean;
 }): string {
-  const { childName, closingMessage, isKuko } = params;
-  const cheer = isKuko
-    ? `¡Yuju! ¡Bravo, ${childName}! ¡Lo lograste!`
-    : `¡Bravo, ${childName}! ¡Qué gran trabajo hiciste!`;
-
-  return `${cheer}${PAUSE}${addSentenceBreaths(closingMessage)}`;
+  const { closingMessage, isKuko } = params;
+  const message = closingMessage.replace(/, \{name\}/g, '');
+  if (!isKuko) return addSentenceBreaths(message);
+  const body = message.replace(/^¡(?:Lo lograste|Bravo)!\s*/i, '');
+  return '¡Yuju! ¡Bravo!' + PAUSE + addSentenceBreaths(body);
 }
 
 export function buildColoringScript(params: {
-  childName: string;
   charName: string;
   coloringPage: number;
   isKuko: boolean;
 }): string {
-  const { childName, charName, coloringPage, isKuko } = params;
+  const { charName, coloringPage, isKuko } = params;
   if (isKuko) {
     return [
-      `¡Hola, ${childName}! Soy Kuko.`,
+      `¡Hola! Soy Kuko.`,
       `Busca la página ${coloringPage} de tu cuaderno... ¡ahí estoy listo para que me colorees!`,
       'Puedes usar mis colores originales... o inventar los colores mágicos que tú quieras.',
       '¡Diviértete pintando!',
@@ -204,7 +205,7 @@ export function buildColoringScript(params: {
   }
 
   return [
-    `¡Hora de colorear, ${childName}!`,
+    `¡Hora de colorear!`,
     `Hoy vamos a pintar a ${charName}, en la página ${coloringPage} de tu cuaderno.`,
     'Mira sus colores originales en la pantalla... o usa tu imaginación para inventar los tuyos.',
     '¡Toma tus crayones y disfruta!',
@@ -219,7 +220,8 @@ export function buildCharacterCardScript(params: {
 }): string {
   const { charName, phrase, trait, isKuko } = params;
   if (isKuko) {
-    return `¡Hola! Soy Kuko.${PAUSE}${addSentenceBreaths(phrase)}`;
+    const body = phrase.replace(/^¡Hola!\s*Soy Kuko y tengo /i, 'Tengo ');
+    return '¡Hola! Soy Kuko.' + PAUSE + addSentenceBreaths(body);
   }
 
   return [
@@ -254,21 +256,25 @@ export function buildParentGuideScript(params: {
     `Cómo explicarlo con palabras sencillas:${PAUSE_SHORT}${addSentenceBreaths(howToExplain)}`,
     `Ejemplo concreto:${PAUSE_SHORT}${addSentenceBreaths(example)}`,
     `Y si le cuesta un poquito de trabajo:${PAUSE_SHORT}${addSentenceBreaths(ifDifficult)}`,
-  ].join(PAUSE_LONG);
+  ].join(PAUSE_LONG)
+    .replace('Anima a tu peque a deslizar', 'Invita a deslizar')
+    .replace('No obligues a tu peque a copiar', 'No le exijas copiar')
+    .replace('Cuenta junto con tu peque', 'Cuenten juntos')
+    .replace(/ tu peque(?!\p{L})/gu, '');
 }
 
 export function buildProgressScript(): string {
   return [
-    '¡Hola, Peque! Soy Kuko.',
+    '¡Hola! Soy Kuko.',
     '¡Mira qué bonito camino has recorrido!',
     'Cada estrella de tu tablero cuenta una aventura.',
     'Cada intento cuenta muchísimo. ¡Sigue aprendiendo y jugando a tu ritmo!',
   ].join(PAUSE);
 }
 
-export function buildDiplomaScript(childName: string): string {
+export function buildDiplomaScript(): string {
   return [
-    `¡Muchísimas felicidades, ${childName}! Soy Kuko.`,
+    `¡Muchísimas felicidades! Soy Kuko.`,
     'Hoy celebramos con mucha alegría que exploraste, creaste y aprendiste en familia...',
     'durante doce semanas maravillosas de aventuras conmigo y todos mis amigos.',
     '¡Te ganaste tu diploma con todo el corazón! ¡Un aplauso enorme para ti!',

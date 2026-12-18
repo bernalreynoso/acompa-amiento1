@@ -95,11 +95,6 @@ export function ActivityPage({
   const closingMessage = personalizeText(activity.closingMessage, state.childName);
   const isCompleted = isStatusCompleted(record?.status);
 
-  // Cuando Kuko saluda con su voz real ("Hola, soy Kuko"), evitamos repetir "Soy Kuko" en la continuación
-  const spokenWelcomeBody = isKuko
-    ? welcomeMessage.replace(/^¡Hola,\s*[^!]+!\s*Soy Kuko\.?\s*/i, `${state.childName}, `)
-    : welcomeMessage;
-
   const materialsSpokenText = buildActivityMaterialsScript({
     bookPage: activity.bookPage,
     isKuko,
@@ -117,11 +112,9 @@ export function ActivityPage({
     }
     audio.play({
       text: buildClosingCelebrationScript({
-        childName: 'Peque',
-        closingMessage: personalizeText(activity.closingMessage, 'Peque'),
+        closingMessage: activity.closingMessage,
         isKuko,
       }),
-      fallbackText: closingMessage,
       audioUrl: activity.audioFiles.closing,
       voice: activityVoice,
       key: `closing-${activity.id}`,
@@ -245,13 +238,11 @@ export function ActivityPage({
                   onClick={() =>
                     audio.play({
                       text: buildActivityMissionScript({
-                        childName: 'Peque',
                         charName: character.name,
                         isKuko,
-                        welcomeMessage: personalizeText(activity.welcomeMessage, 'Peque'),
+                        welcomeMessage: activity.welcomeMessage,
                         instructions: activity.childInstructions,
                       }),
-                      fallbackText: `${spokenWelcomeBody} Paso uno: ${activity.childInstructions[0]} Paso dos: ${activity.childInstructions[1] ?? ''}`,
                       audioUrl: activity.audioFiles.welcome,
                       introAudioUrl: isKuko ? KUKO_VOICE_HOLA_URL : undefined,
                       voice: activityVoice,
@@ -505,12 +496,10 @@ export function ActivityPage({
                 onClick={() =>
                   audio.play({
                     text: buildYourTurnScript({
-                      childName: 'Peque',
-                      nowYourTurnPrompt: personalizeText(activity.nowYourTurnPrompt, 'Peque'),
+                      nowYourTurnPrompt: activity.nowYourTurnPrompt,
                       bookPage: activity.bookPage,
                       isKuko,
                     }),
-                    fallbackText: `${nowYourTurnPrompt} Puedes dejar la pantalla a un lado mientras trabajas en tu cuaderno.`,
                     audioUrl: activity.audioFiles.explanation,
                     voice: activityVoice,
                     key: `turn-${activity.id}`,

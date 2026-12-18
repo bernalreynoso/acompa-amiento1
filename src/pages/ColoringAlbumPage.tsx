@@ -9,7 +9,6 @@ import { buildColoringScript } from '../services/narrationScript';
 
 interface ColoringAlbumPageProps {
   initialCharacterId?: string;
-  childName: string;
   onNavigate: (route: AppRoute) => void;
 }
 
@@ -148,14 +147,10 @@ export function ColoringAlbumPage({
               onClick={() =>
                 audio.play({
                   text: buildColoringScript({
-                    childName: 'Peque',
                     charName: selected.name,
                     coloringPage: selected.coloringPage ?? 11,
                     isKuko,
                   }),
-                  fallbackText: isKuko
-                    ? `${childName}, busca la página ${selected.coloringPage} de tu cuaderno para colorearme. Puedes usar mis colores o inventar los que más te gusten.`
-                    : undefined,
                   introAudioUrl: isKuko ? KUKO_VOICE_HOLA_URL : undefined,
                   voice: isKuko ? 'kuko' : 'narrator',
                   key: coloringAudioKey,

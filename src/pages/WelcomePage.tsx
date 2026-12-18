@@ -3,6 +3,7 @@ import { Volume2, VolumeX, ArrowRight, Music } from 'lucide-react';
 import { CharacterImage } from '../components/CharacterImage';
 import { useAudio } from '../hooks/useAudio';
 import { KUKO_VOICE_GREETING_URL } from '../services/audioService';
+import { welcomeVoiceText } from '../services/narrationScript';
 
 interface WelcomePageProps {
   initialName: string;
@@ -21,9 +22,6 @@ export function WelcomePage({
     initialName && initialName !== 'Peque' ? initialName : ''
   );
   const audio = useAudio();
-
-  const welcomeVoiceText =
-    'Hola, soy Kuko, y el día de hoy quiero jugar contigo con mi cuaderno de actividades.';
 
   const isPlaying = audio.isSpeaking && audio.activeKey === 'welcome-kuko';
 

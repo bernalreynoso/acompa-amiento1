@@ -76,15 +76,11 @@ export function HomePage({ state, onNavigate }: HomePageProps) {
                 onClick={() =>
                   audio.play({
                     text: buildHomeScript({
-                      childName: 'Peque',
                       weekCharName: weekChar.name,
                       isKuko,
                       activityTitle: nextAct.title,
                       bookPage: nextAct.bookPage,
                     }),
-                    fallbackText: isKuko
-                      ? `${state.childName}, te invito a tu siguiente aventura: ${nextAct.title}, en la página ${nextAct.bookPage} de tu cuaderno.`
-                      : undefined,
                     introAudioUrl: isKuko ? KUKO_VOICE_HOLA_URL : undefined,
                     voice: isKuko ? 'kuko' : 'narrator',
                     key: homeAudioKey,

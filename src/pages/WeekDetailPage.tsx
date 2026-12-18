@@ -89,17 +89,12 @@ export function WeekDetailPage({
               onClick={() =>
                 audio.play({
                   text: buildWeekIntroScript({
-                    childName: 'Peque',
                     weekNumber: weekInfo.week,
                     weekTitle: weekInfo.title,
                     charName: character.name,
                     isKuko: character.id === 'kuko',
                     weeklyIntro: weekInfo.weeklyIntro,
                   }),
-                  fallbackText:
-                    character.id === 'kuko'
-                      ? `${state.childName}, estamos en la semana ${weekInfo.week}: ${weekInfo.title}. ${weekInfo.weeklyIntro}`
-                      : undefined,
                   introAudioUrl: character.id === 'kuko' ? KUKO_VOICE_HOLA_URL : undefined,
                   voice: character.id === 'kuko' ? 'kuko' : 'narrator',
                   key: introKey,
