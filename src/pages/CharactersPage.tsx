@@ -5,7 +5,6 @@ import { CHARACTERS, WEEKLY_CHARACTERS } from '../characters/charactersData';
 import { CharacterImage } from '../components/CharacterImage';
 import { useAudio } from '../hooks/useAudio';
 import {
-  KUKO_VOICE_GREETING_URL,
   LEONCITO_GAME_AUDIO_URL,
 } from '../services/audioService';
 import { buildCharacterCardScript } from '../services/narrationScript';
@@ -154,12 +153,7 @@ export function CharactersPage({ onNavigate }: CharactersPageProps) {
                       trait: selected.trait,
                       isKuko: selected.id === 'kuko',
                     }),
-                    audioUrl:
-                      selected.id === 'kuko'
-                        ? KUKO_VOICE_GREETING_URL
-                        : selected.id === 'leoncito'
-                          ? LEONCITO_GAME_AUDIO_URL
-                          : undefined,
+                    audioUrl: selected.id === 'leoncito' ? LEONCITO_GAME_AUDIO_URL : undefined,
                     voice: selected.id === 'kuko' ? 'kuko' : 'narrator',
                     key: `char-${selected.id}`,
                   })

@@ -238,6 +238,7 @@ export function ActivityPage({
                   onClick={() =>
                     audio.play({
                       text: buildActivityMissionScript({
+                        bookPage: activity.bookPage,
                         charName: character.name,
                         isKuko,
                         welcomeMessage: activity.welcomeMessage,

@@ -40,7 +40,7 @@ for (const a of ACTIVITIES) {
 
   add(n.buildHomeScript({ weekCharName: weekChar.name, isKuko: weekChar.id === 'kuko',
     activityTitle: a.title, bookPage: a.bookPage }), weekChar.id === 'kuko' ? 'kuko' : 'narrator');
-  add(n.buildActivityMissionScript({ charName: char.name, isKuko,
+  add(n.buildActivityMissionScript({ bookPage: a.bookPage, charName: char.name, isKuko,
     welcomeMessage: a.welcomeMessage, instructions: a.childInstructions }),
     voice, a.audioFiles.welcome);
   add(n.buildActivityMaterialsScript({ bookPage: a.bookPage, isKuko, materials: a.materials }), voice);
@@ -59,8 +59,7 @@ for (const a of ACTIVITIES) {
 for (const c of CHARACTERS) {
   const isKuko = c.id === 'kuko';
   const voice: VoiceRole = isKuko ? 'kuko' : 'narrator';
-  const own = isKuko ? '/media/audio/voces/kuko-saludo-completo.mp3'
-    : c.id === 'leoncito' ? '/media/audio/voces/leoncito-escuchar-y-hacer.mp3' : undefined;
+  const own = c.id === 'leoncito' ? '/media/audio/voces/leoncito-escuchar-y-hacer.mp3' : undefined;
   add(n.buildCharacterCardScript({ charName: c.name, phrase: c.phrase, trait: c.trait, isKuko }), voice, own);
   add(n.buildColoringScript({ charName: c.name, coloringPage: c.coloringPage ?? 11,
     isKuko }), voice);

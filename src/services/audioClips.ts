@@ -17,25 +17,19 @@ export function formatText(raw: string): string {
     .trim();
 }
 
-/** Kuko dice solo su saludo; Natalia explica lo demás. */
+/** Los cambios de voz se indican en el guion, sin depender del saludo o de la puntuación. */
 export function toClips(script: string, voice: VoiceRole): Clip[] {
-  const text = script.trim();
-  if (voice !== 'kuko') return [{ voice: 'narrator', text: formatText(text) }];
-
-  const pause = /\s*\[pausa(?:-corta|-larga)?\]\s*/;
-  const soyKuko = text.match(/^[\s\S]*?Soy Kuko[.!]/i);
-  let end = soyKuko ? soyKuko[0].length : 0;
-  if (!end && /^¡(Hola|Yuju|Bravo|Llegó|Muchísimas)/.test(text)) {
-    end = text.match(pause)?.index ?? text.length;
+  const clips: Clip[] = [];
+  let role = voice;
+  for (const part of script.split(/(\[kuko\]|\[natalia\])/)) {
+    if (part === '[kuko]') role = 'kuko';
+    else if (part === '[natalia]') role = 'narrator';
+    else {
+      const text = formatText(part);
+      if (text) clips.push({ voice: role, text });
+    }
   }
-  const clips: Clip[] = [
-    { voice: 'kuko', text: formatText(text.slice(0, end)) },
-    {
-      voice: 'narrator',
-      text: formatText(text.slice(end).replace(new RegExp('^' + pause.source), '')),
-    },
-  ];
-  return clips.filter((c) => c.text);
+  return clips;
 }
 
 /** Nombre estable del MP3 (cyrb53). Si el texto cambia, cambia el nombre. */
