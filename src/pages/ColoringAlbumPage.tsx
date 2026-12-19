@@ -9,6 +9,7 @@ import { buildColoringScript } from '../services/narrationScript';
 
 interface ColoringAlbumPageProps {
   initialCharacterId?: string;
+  childName: string;
   onNavigate: (route: AppRoute) => void;
 }
 
