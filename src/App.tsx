@@ -78,7 +78,7 @@ export default function App() {
   const handleCompleteWelcome = (name: string) => {
     setState((prev) => ({
       ...prev,
-      childName: name.trim() || 'Peque',
+      childName: name.trim(),
       hasCompletedWelcome: true,
     }));
     navigate({ view: 'home' });
@@ -137,7 +137,7 @@ export default function App() {
   };
 
   const handleUpdateName = (name: string) => {
-    setState((prev) => ({ ...prev, childName: name.trim() || 'Peque' }));
+    setState((prev) => ({ ...prev, childName: name.trim() }));
   };
 
   const handleToggleReduceMotion = () => {

@@ -476,7 +476,7 @@ export function ActivityPage({
               Etapa 4 · Trabajo en tu cuaderno impreso
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#563826]">
-              ¡Ahora te toca a ti, {state.childName}!
+              {personalizeText('¡Ahora te toca a ti, {name}!', state.childName)}
             </h2>
           </div>
 
@@ -590,7 +590,7 @@ export function ActivityPage({
               </p>
               <h2 className="font-display text-3xl font-bold text-[#563826]">
                 {celebrated || isCompleted
-                  ? `¡Excelente trabajo, ${state.childName}!`
+                  ? personalizeText('¡Excelente trabajo, {name}!', state.childName)
                   : '¿Terminaste tu aventura?'}
               </h2>
               <p className="text-base sm:text-lg font-bold text-[#263B52]">{closingMessage}</p>
@@ -646,7 +646,7 @@ export function ActivityPage({
 
             <label className="block space-y-1.5">
               <span className="text-xs font-bold text-[#563826]">
-                Nota breve de lo que contó o descubrió {state.childName} (opcional)
+                Nota breve de lo que contó o descubrió{state.childName && ' ' + state.childName} (opcional)
               </span>
               <input
                 type="text"

@@ -256,11 +256,7 @@ export function buildParentGuideScript(params: {
     `Cómo explicarlo con palabras sencillas:${PAUSE_SHORT}${addSentenceBreaths(howToExplain)}`,
     `Ejemplo concreto:${PAUSE_SHORT}${addSentenceBreaths(example)}`,
     `Y si le cuesta un poquito de trabajo:${PAUSE_SHORT}${addSentenceBreaths(ifDifficult)}`,
-  ].join(PAUSE_LONG)
-    .replace('Anima a tu peque a deslizar', 'Invita a deslizar')
-    .replace('No obligues a tu peque a copiar', 'No le exijas copiar')
-    .replace('Cuenta junto con tu peque', 'Cuenten juntos')
-    .replace(/ tu peque(?!\p{L})/gu, '');
+  ].join(PAUSE_LONG);
 }
 
 export function buildProgressScript(): string {

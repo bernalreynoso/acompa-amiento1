@@ -3,7 +3,7 @@ import { Activity, KukoAppState, ProgressStatus } from '../types/kuko';
 const STORAGE_KEY = 'kuko_cuaderno_preescolar1_v1';
 
 export const DEFAULT_APP_STATE: KukoAppState = {
-  childName: 'Peque',
+  childName: '',
   hasCompletedWelcome: false,
   reduceMotion: false,
   musicEnabled: true,
@@ -22,11 +22,13 @@ export function loadAppState(): KukoAppState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_APP_STATE;
-    const parsed = JSON.parse(raw) as Partial<KukoAppState>;
+    const parsed = JSON.parse(raw) as Partial<KukoAppState> & { nameIsExplicit?: boolean };
+    const name = parsed.childName?.trim() ?? '';
     return {
       ...DEFAULT_APP_STATE,
       ...parsed,
-      childName: parsed.childName?.trim() || 'Peque',
+      // Las versiones anteriores guardaban este apodo si se omitía el nombre.
+      childName: !parsed.nameIsExplicit && name === 'Peque' ? '' : name,
       musicEnabled: parsed.musicEnabled !== undefined ? Boolean(parsed.musicEnabled) : true,
       progress: parsed.progress ?? {},
       weekNotes: parsed.weekNotes ?? {},
@@ -43,7 +45,7 @@ export function loadAppState(): KukoAppState {
 export function saveAppState(state: KukoAppState): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, nameIsExplicit: true }));
   } catch {
     // Ignorar errores de cuota de almacenamiento
   }
@@ -150,6 +152,9 @@ export function getProgramSummary(
 }
 
 export function personalizeText(text: string, childName: string): string {
-  const safeName = childName.trim() || 'Peque';
-  return text.replace(/\{name\}/g, safeName);
+  const name = childName.trim();
+  if (name) return text.replace(/\{name\}/g, () => name);
+  return text
+    .replace(/^¡([^!]+), hola \{name\}!/i, '¡$1! ¡Hola!')
+    .replace(/,? \{name\}/g, '');
 }

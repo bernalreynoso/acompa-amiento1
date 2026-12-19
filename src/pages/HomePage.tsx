@@ -40,7 +40,7 @@ export function HomePage({ state, onNavigate }: HomePageProps) {
                 Semana {currentWeek.week} · {currentWeek.title}
               </p>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#563826] leading-tight">
-                ¡Hola, {state.childName}!
+                {state.childName ? '¡Hola, ' + state.childName + '!' : '¡Hola! ¿Jugamos?'}
               </h1>
             </div>
 

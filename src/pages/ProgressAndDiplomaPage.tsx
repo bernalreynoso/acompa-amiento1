@@ -47,7 +47,7 @@ export function ProgressAndDiplomaPage({
             Mi camino de aprendizaje · Sin calificaciones
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#563826]">
-            ¡Mira todo lo que has descubierto, {state.childName}!
+            ¡Mira todo lo que has descubierto{state.childName && ', ' + state.childName}!
           </h1>
           <p className="text-base font-bold text-[#263B52]">
             Cada intento cuenta y nunca pierdes tus estrellas. Llevas{' '}
@@ -314,7 +314,7 @@ export function ProgressAndDiplomaPage({
           <div className="space-y-2 max-w-xl mx-auto">
             <p className="font-display text-xl font-bold text-[#1D7056]">Celebramos a</p>
             <p className="font-display text-4xl sm:text-5xl font-bold text-[#563826] border-b-2 border-[#563826]/40 pb-3">
-              {state.childName}
+              {state.childName || '\u00a0'}
             </p>
             <p className="text-lg sm:text-xl font-bold text-[#263B52] pt-2">
               por explorar, crear y aprender en familia

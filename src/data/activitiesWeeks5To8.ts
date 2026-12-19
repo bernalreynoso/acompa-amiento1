@@ -259,7 +259,7 @@ export const ACTIVITIES_WEEKS_5_TO_8: Activity[] = [
         '¿Qué cosas puedes agarrar con tu mano abierta?',
       ],
     },
-    simplifiedVersion: 'Pueden trazar el contorno de su mano juntos y que tu peque la pinte por dentro.',
+    simplifiedVersion: 'Pueden trazar el contorno de su mano juntos y que la pinte por dentro.',
     additionalChallenge: 'Pídele que cuente cada dedito de su dibujo y les ponga uñitas de colores.',
     closingMessage: '¡Qué huella tan padre, {name}! Dino la mira súper feliz.',
     audioFiles: makeAudioFiles(5, 'Jueves'),
@@ -384,7 +384,7 @@ export const ACTIVITIES_WEEKS_5_TO_8: Activity[] = [
       whatWillLearn: 'Motricidad fina al mover los dedos individualmente y noción vertical (arriba nube, abajo gotas).',
       howToExplain: 'También pueden dar golpecitos suaves con las yemas de los dedos sobre la mesa para imitar el sonido de la lluvia.',
       example: 'Di: "¡Escucha! Primero lluvia chiquita... ¡ahora lluvia fuerte! Vamos a dibujarla".',
-      ifDifficult: 'Dibuja tú una nube sencilla arriba y deja que tu peque haga puntitos o rayitas azules cayendo hacia abajo.',
+      ifDifficult: 'Dibuja tú una nube sencilla arriba y deja que haga puntitos o rayitas azules cayendo hacia abajo.',
       whatToObserve: 'Anota en "Lo que conté" qué le gusta o qué siente cuando llueve.',
       closingQuestions: [
         '¿Qué sonido hace la lluvia cuando cae en las ventanas?',
@@ -976,7 +976,7 @@ export const ACTIVITIES_WEEKS_5_TO_8: Activity[] = [
       whatWillLearn: 'Contraste exterior/interior, elección intencional de dos colores distintos y expresión artística.',
       howToExplain: 'Mencionen frutas que cambian de color por dentro: sandía (verde/rojo), manzana (rojo/crema), aguacate (verde oscuro/verde claro), naranja (naranja/amarillo).',
       example: 'Di: "Primero pintamos la orilla de afuera que es la cáscara, y ahora cambiamos de crayón para lo de adentro".',
-      ifDifficult: 'Dibuja tú una media luna grande en el cuadro para que tu peque elija qué color poner en el borde y cuál en el centro.',
+      ifDifficult: 'Dibuja tú una media luna grande en el cuadro para que elija qué color poner en el borde y cuál en el centro.',
       whatToObserve: 'Pídele que presente su plato divertido y cuente qué color eligió primero.',
       closingQuestions: [
         '¿Qué fruta pusiste en tu plato divertido?',
@@ -1042,7 +1042,7 @@ export const ACTIVITIES_WEEKS_5_TO_8: Activity[] = [
     visualVocabulary: ['imagina', 'imitar'],
     parentGuide: {
       whatWillLearn: 'Juego simbólico, vocabulario de lugares y medios de transporte, y narración oral.',
-      howToExplain: 'Súbanse imaginariamente al transporte que eligió tu peque (por ejemplo, girar un volante imaginario juntos).',
+      howToExplain: 'Súbanse imaginariamente al transporte que eligió (por ejemplo, girar un volante imaginario juntos).',
       example: 'Di: "¡Abróchate el cinturón, ya despegamos! ¿Qué ves desde la ventana?".',
       ifDifficult: 'Ofrece 3 opciones conocidas para él/ella: el parque, la playa o casa de alguien querido.',
       whatToObserve: 'Anota en "Lo que conté" a dónde quiere ir y cómo quiere viajar.',
@@ -1112,7 +1112,7 @@ export const ACTIVITIES_WEEKS_5_TO_8: Activity[] = [
       whatWillLearn: 'Integración de dos cantidades pequeñas (1+2 y 2+1) para reconocer que ambas forman 3.',
       howToExplain: 'Señala que aunque el orden cambie (1 y 2, o 2 y 1), al juntarlos siempre obtenemos 3.',
       example: 'Di: "Uno aquí y dos allá... contemos todo junto: uno, dos, tres".',
-      ifDifficult: 'Cuenta junto con tu peque llevando su dedo suavemente de una figura a otra.',
+      ifDifficult: 'Cuenten juntos llevando su dedo suavemente de una figura a otra.',
       whatToObserve: 'Observa si nota con sorpresa que en todas las filas el total vuelve a ser 3.',
       closingQuestions: [
         '¿Cuántos triángulos pintaste en la fila de en medio?',
@@ -1313,7 +1313,7 @@ export const ACTIVITIES_WEEKS_5_TO_8: Activity[] = [
         '¿A dónde vas a pasear en tu vehículo imposible?',
       ],
     },
-    simplifiedVersion: 'Dibuja una línea horizontal abajo como calle y deja que tu peque dibuje la nube y las rueditas encima.',
+    simplifiedVersion: 'Dibuja una línea horizontal abajo como calle y deja que dibuje la nube y las rueditas encima.',
     additionalChallenge: 'Anímalo a dibujarse a sí mismo o a Elefantito manejando la nube.',
     closingMessage: '¡Qué invento tan maravilloso, {name}! Completaste la Semana 8 con Elefantito.',
     audioFiles: makeAudioFiles(8, 'Viernes'),

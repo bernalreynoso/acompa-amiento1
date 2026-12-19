@@ -26,7 +26,7 @@ const GUIDE_CARDS = [
   },
   {
     title: 'Miren, hagan y cuenten',
-    text: 'Lean en voz alta las dos indicaciones del recuadro y hagan una pausa entre ellas para que su peque pueda probar cada paso a su manera.',
+    text: 'Lean en voz alta las dos indicaciones del recuadro y hagan una pausa entre ellas para que pueda probar cada paso a su manera.',
   },
   {
     title: 'Acompañen sin resolver',
@@ -61,7 +61,7 @@ export function FamilySpacePage({
   const report = runQualityCheck();
 
   const handleSaveName = () => {
-    onUpdateName(nameDraft.trim() || 'Peque');
+    onUpdateName(nameDraft.trim());
     setSavedNotice(true);
     window.setTimeout(() => setSavedNotice(false), 2500);
   };
@@ -138,7 +138,7 @@ export function FamilySpacePage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
             <label htmlFor="family-child-name" className="block text-sm font-bold text-[#563826]">
-              Nombre o apodo del peque
+              Nombre o apodo (opcional)
             </label>
             <div className="flex gap-2">
               <input
@@ -195,7 +195,7 @@ export function FamilySpacePage({
                   Reducir animaciones
                 </p>
                 <p className="text-xs text-[#263B52]/75">
-                  Hace los pasos más quietos y pausados si tu peque se distrae con el movimiento.
+                  Hace los pasos más quietos y pausados si se distrae con el movimiento.
                 </p>
               </div>
               <button

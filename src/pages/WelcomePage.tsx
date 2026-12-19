@@ -18,9 +18,7 @@ export function WelcomePage({
   onToggleMusic,
   onStart,
 }: WelcomePageProps) {
-  const [nameInput, setNameInput] = useState(
-    initialName && initialName !== 'Peque' ? initialName : ''
-  );
+  const [nameInput, setNameInput] = useState(initialName);
   const audio = useAudio();
 
   const isPlaying = audio.isSpeaking && audio.activeKey === 'welcome-kuko';
@@ -28,7 +26,7 @@ export function WelcomePage({
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     audio.stop();
-    onStart(nameInput.trim() || 'Peque');
+    onStart(nameInput.trim());
   };
 
   return (
@@ -127,11 +125,11 @@ export function WelcomePage({
                     maxLength={28}
                     value={nameInput}
                     onChange={(e) => setNameInput(e.target.value)}
-                    placeholder="Escribe el nombre o apodo de tu peque"
+                    placeholder="Escribe tu nombre o apodo"
                     className="w-full min-h-[54px] px-4 rounded-2xl bg-[#FFF9EF] border-2 border-[#EADFD1] focus:border-[#68B9E8] focus:outline-none text-lg font-bold text-[#263B52] placeholder:text-[#263B52]/40"
                   />
                   <p className="text-xs text-[#263B52]/70 mt-1">
-                    Si prefieres dejarlo vacío, Kuko le dirá con cariño “Peque”. Se guarda solo en este dispositivo.
+                    Puedes dejarlo en blanco. Tu nombre aparecerá en pantalla y solo se guardará en este dispositivo.
                   </p>
                 </div>
 

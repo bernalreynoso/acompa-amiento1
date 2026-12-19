@@ -36,7 +36,7 @@ export function ParentGuidePanel({ activity }: ParentGuidePanelProps) {
           </div>
           <div>
             <h3 className="font-display text-lg font-bold text-[#563826]">
-              Para acompañar a tu peque
+              Guía para la familia
             </h3>
             <p className="text-xs sm:text-sm text-[#263B52]/75">
               Guía familiar paso a paso · Página {activity.bookPage}

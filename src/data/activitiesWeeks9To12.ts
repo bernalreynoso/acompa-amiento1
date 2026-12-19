@@ -385,7 +385,7 @@ export const ACTIVITIES_WEEKS_9_TO_12: Activity[] = [
       howToExplain: 'Comparte primero algo que a ti te alegra (por ejemplo: "¡A mí me alegra mucho jugar contigo!") para darle un modelo natural.',
       example: 'Di: "¡Qué sonrisa tan grandota tienes! Vamos a dibujarla en tu cuaderno".',
       ifDifficult: 'Pueden trazar juntos una curva sonriente en el aire con el dedo antes de dibujarla.',
-      whatToObserve: 'Escribe en "Lo que conté" exactamente aquello que tu peque mencionó que le gusta.',
+      whatToObserve: 'Escribe en "Lo que conté" exactamente aquello que mencionó que le gusta.',
       closingQuestions: [
         '¿Dónde sientes la alegría en tu cuerpo?',
         '¿Qué color te recuerda a estar alegre?',
@@ -721,7 +721,7 @@ export const ACTIVITIES_WEEKS_9_TO_12: Activity[] = [
       ],
     },
     simplifiedVersion: 'Saluden diciendo solo "¡Hola!" y dibujen una sola cosa fácil como una manzana o una pelota.',
-    additionalChallenge: 'Intercambien papeles: ahora tu peque es el cliente y tú vendes.',
+    additionalChallenge: 'Intercambien papeles: ahora tú vendes y quien juega contigo es el cliente.',
     closingMessage: '¡Qué gran tiendita abriste, {name}! Borreguito volverá mañana a comprar.',
     audioFiles: makeAudioFiles(11, 'Lunes'),
     worksheetPreview: makeWorksheetPreview(76),
@@ -974,7 +974,7 @@ export const ACTIVITIES_WEEKS_9_TO_12: Activity[] = [
       whatWillLearn: 'Relación espacial "encima", planificación creativa y presentación oral de una idea propia.',
       howToExplain: 'Miren la mesa real donde están trabajando: "Mira, tus crayones están encima de la mesa. Así pondremos tus productos".',
       example: 'Di: "Primero hacemos la mesa... ¡listo! Ahora, ¿qué ponemos encima para vender?".',
-      ifDifficult: 'Traza una línea horizontal suave como mesa para que tu peque dibuje encima todo lo que quiera vender.',
+      ifDifficult: 'Traza una línea horizontal suave como mesa para que dibuje encima todo lo que quiera vender.',
       whatToObserve: 'Observa si dibuja los productos encima de la mesa y pídele que presente su puesto.',
       closingQuestions: [
         '¿Cuánto cuesta o qué hay que hacer para llevarse uno?',
@@ -1109,7 +1109,7 @@ export const ACTIVITIES_WEEKS_9_TO_12: Activity[] = [
     visualVocabulary: ['grupo', 'figura', 'senalar'],
     parentGuide: {
       whatWillLearn: 'Consolidación del conteo hasta 3 y seguridad al unir dos conjuntos pequeños.',
-      howToExplain: 'Deja que tu peque te guíe hoy a ti: pregúntale "¿Qué tenemos que hacer primero en esta hoja?".',
+      howToExplain: 'Deja que te guíe hoy a ti: pregúntale "¿Qué tenemos que hacer primero en esta hoja?".',
       example: 'Di: "¡Qué rápido cuentas ya! Toca cada figura para que yo te escuche".',
       ifDifficult: 'Acompaña con tu dedo tocando una por una y celebra cada fila que termina.',
       whatToObserve: 'Observa la confianza con la que cuenta y reconoce triángulos, círculos y cuadrados.',
@@ -1305,7 +1305,7 @@ export const ACTIVITIES_WEEKS_9_TO_12: Activity[] = [
       whatWillLearn: 'Sentido de logro, orgullo por su esfuerzo y cierre afectivo en familia.',
       howToExplain: 'Extiendan en la mesa o peguen en la pared algunas hojas de las 12 semanas para hacer "Mi pequeña exposición" (página 89) y entreguen el Diploma (página 90).',
       example: 'Di en voz alta un avance concreto que observaste, por ejemplo: "Hoy encontraste otra manera de resolverlo y me encantó verte intentar".',
-      ifDifficult: 'Dibuja un círculo suave para la medalla y deja que tu peque la decore y trace el listón de colores.',
+      ifDifficult: 'Dibuja un círculo suave para la medalla y deja que la decore y trace el listón de colores.',
       whatToObserve: 'Pídele que presente su medalla y su exposición. Después pasen a la sección "Mis logros" para imprimir su Diploma personalizado.',
       closingQuestions: [
         '¿Qué es lo que ahora puedes hacer que antes te costaba?',

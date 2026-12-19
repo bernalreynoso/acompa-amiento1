@@ -45,7 +45,7 @@ export function TopNav({
                 Cuaderno de Kuko
               </span>
               <span className="text-[11px] font-bold text-[#563826]/70 hidden sm:block whitespace-nowrap">
-                1.º de Preescolar · {childName}
+                1.º de Preescolar{childName && ' · ' + childName}
               </span>
             </div>
           </button>

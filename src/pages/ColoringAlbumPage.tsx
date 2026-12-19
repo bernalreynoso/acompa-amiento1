@@ -134,7 +134,7 @@ export function ColoringAlbumPage({
                 loading="eager"
               />
               <span className="text-xs font-bold text-[#263B52]/70">
-                Artista: {childName}
+                Artista: {childName || '__________'}
               </span>
             </div>
           )}
@@ -265,7 +265,7 @@ export function ColoringAlbumPage({
         </div>
 
         <div className="mt-10 pt-4 border-t border-[#CBD5E1] flex items-center justify-between text-sm font-bold">
-          <span>Artista: {childName} ________________________</span>
+          <span>Artista: {childName || '________________________'}</span>
           <span>Fecha: ________________</span>
         </div>
       </section>

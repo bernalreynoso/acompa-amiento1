@@ -23,7 +23,9 @@ export function WeeksMapPage({ state, onNavigate }: WeeksMapPageProps) {
             Mis aventuras con Kuko
           </h1>
           <p className="text-sm sm:text-base text-[#263B52]/80">
-            Todas las semanas están abiertas para que {state.childName} avance en orden o elija la que más le emocione hoy.
+            {state.childName
+          ? `Todas las semanas están abiertas para que ${state.childName} avance en orden o elija la que más le emocione hoy.`
+          : 'Puedes avanzar en orden o elegir la semana que más te emocione hoy.'}
           </p>
         </div>
 
